@@ -35,4 +35,4 @@ jobs:
         with:
           name: radyo-keyif-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-softprops/action-gh-release@v2
+
