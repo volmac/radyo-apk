@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.volmac.radyo",
-        "sha256_cert_fingerprints": ["77:52:FF:DB:A0:6E:C1:99:05:DA:79:CF:95:DB:AB:36:7C:65:A2:C4:A9:92:04:40:6B:DC:36:63:78:29:06:FD"]
-      }
-    }]
