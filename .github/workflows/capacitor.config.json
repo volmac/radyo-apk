@@ -1,1 +1,9 @@
-
+{
+  "appId": "com.volmac.radyo",
+  "appName": "Radyo Keyif",
+  "webDir": "www",
+  "server": {
+    "url": "https://volmac.github.io/radyo/",
+    "cleartext": true
+  }
+}
