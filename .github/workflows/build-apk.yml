@@ -1,4 +1,5 @@
 name: Build APK
+
 on:
   workflow_dispatch:
   push:
@@ -19,13 +20,30 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - run: npm install
+      - name: Capacitor config oluştur
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.volmac.radyo",
+            "appName": "Radyo Keyif",
+            "webDir": "www",
+            "server": {
+              "url": "https://volmac.github.io/radyo/",
+              "cleartext": true
+            }
+          }
+          EOF
 
-      - run: npx cap add android
+      - name: Bağımlılıkları kur
+        run: npm install
 
-      - run: npx cap sync android
+      - name: Android platformunu ekle
+        run: npx cap add android
 
-      - name: Build debug APK
+      - name: Capacitor senkronize et
+        run: npx cap sync android
+
+      - name: Debug APK derle
         working-directory: android
         run: |
           chmod +x gradlew
@@ -35,4 +53,3 @@ jobs:
         with:
           name: radyo-keyif-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
